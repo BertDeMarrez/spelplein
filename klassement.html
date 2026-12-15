@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Klassement · Spelplein 5e leerjaar</title>
+<style>
+:root{--ink:#1F2340;--ink-zacht:#5B6080;--bg:#FFF8EE;--paars:#6C4CF1;--roze:#FF5C8A;--geel:#FFC93C;--mint:#2BC48A;--blauw:#3BA7FF;
+  --font:ui-rounded,"SF Pro Rounded","Nunito","Varela Round","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);min-height:100vh}
+.blobs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.45}
+.b1{width:420px;height:420px;background:#FFE7A8;top:-120px;left:-100px}
+.b2{width:380px;height:380px;background:#CFF5E3;top:30%;right:-120px}
+.b3{width:460px;height:460px;background:#DCD3FF;bottom:-180px;left:25%}
+.wrap{max-width:860px;margin:0 auto;padding:28px 20px 40px}
+.terug{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:var(--ink);text-decoration:none;background:#fff;padding:8px 16px;border-radius:999px;box-shadow:0 3px 0 rgba(31,35,64,.12)}
+h1{font-size:clamp(36px,6vw,58px);line-height:1;margin:18px 0 6px;font-weight:900;letter-spacing:-.02em}
+h1 .kleur{background:linear-gradient(90deg,#FF9F1C,var(--roze) 50%,var(--paars));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:18px;color:var(--ink-zacht);margin:0 0 20px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.tab{font:inherit;font-weight:800;font-size:17px;border:0;background:#fff;color:var(--ink);padding:11px 20px;border-radius:999px;cursor:pointer;box-shadow:0 3px 0 rgba(31,35,64,.12)}
+.tab[aria-pressed="true"]{background:var(--ink);color:#fff}
+.podium{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:end;margin:8px 0 18px}
+.trede{background:#fff;border-radius:22px 22px 14px 14px;text-align:center;padding:14px 8px 12px;box-shadow:0 6px 0 rgba(31,35,64,.08)}
+.trede .m{font-size:40px;line-height:1}
+.trede .n{font-weight:900;font-size:19px;margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trede .s{font-weight:800;color:var(--paars);font-size:17px}
+.t1{min-height:190px;background:linear-gradient(180deg,#FFF3C4,#fff)}
+.t2{min-height:160px}
+.t3{min-height:140px}
+.kaart{background:#fff;border-radius:22px;padding:10px;box-shadow:0 6px 0 rgba(31,35,64,.08)}
+ol{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;font-weight:800;font-size:18px}
+li:nth-child(odd){background:#F7F5FF}
+li.ik{background:#FFF3C4;outline:2px solid var(--geel)}
+.plaats{width:34px;text-align:center;color:var(--ink-zacht)}
+.naam{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.spellen{font-size:13px;color:var(--ink-zacht);font-weight:700}
+.score{font-variant-numeric:tabular-nums;color:var(--paars);font-size:20px}
+.leeg{text-align:center;color:var(--ink-zacht);padding:30px 10px;font-size:18px}
+.voet{margin-top:16px;color:var(--ink-zacht);font-size:14px;text-align:center}
+@media (max-width:520px){.trede .m{font-size:30px}.trede .n{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="blobs"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="wrap">
+  <a class="terug" href="index.html">← Spelplein</a>
+  <h1>🏆 <span class="kleur">Klassement</span></h1>
+  <p class="sub" id="uitleg">Je beste score van elk spel telt mee.</p>
+  <nav class="tabs" id="tabs" aria-label="Kies een klassement"></nav>
+  <div id="podium" class="podium"></div>
+  <div class="kaart"><ol id="lijst"></ol><div id="leeg" class="leeg" hidden></div></div>
+  <p class="voet">Ververst vanzelf elke 30 seconden. <span id="tijd"></span></p>
+</div>
+<script src="klassement.js"></script>
+<script>
+const TABS=[
+  {id:"totaal",label:"⭐ Totaal",uitleg:"Alle spellen samen: je beste score van elk spel wordt opgeteld."},
+  {id:"WO",label:"🌍 WO",uitleg:"Wereldoriëntatie: je beste score van elk WO-spel telt mee."},
+  {id:"Taal",label:"✏️ Taal",uitleg:"Taal: je beste score van elk taalspel telt mee."},
+  {id:"Wiskunde",label:"🔢 Wiskunde",uitleg:"Wiskunde: je beste score van elk wiskundespel telt mee."}
+];
+let actief=(location.hash.slice(1)||"totaal"), rijen=[];
+const esc=Spelplein.esc, ik=Spelplein.naam().toLowerCase();
+const tabs=document.getElementById("tabs");
+TABS.forEach(t=>{const b=document.createElement("button");b.className="tab";b.textContent=t.label;b.dataset.id=t.id;
+  b.onclick=()=>{actief=t.id;history.replaceState(null,"","#"+t.id);teken()};tabs.appendChild(b)});
+
+function teken(){
+  const t=TABS.find(x=>x.id===actief)||TABS[0]; actief=t.id;
+  tabs.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===actief));
+  document.getElementById("uitleg").textContent=t.uitleg;
+  const lijst=Spelplein.optellen(actief==="totaal"?rijen:rijen.filter(r=>r.vak===actief));
+  const leeg=document.getElementById("leeg"), ol=document.getElementById("lijst"), pod=document.getElementById("podium");
+  if(!lijst.length){
+    ol.innerHTML=""; pod.innerHTML=""; leeg.hidden=false;
+    leeg.textContent=actief==="Wiskunde"&&!rijen.some(r=>r.vak==="Wiskunde")?"Hier komen de wiskundespellen. Nog even geduld!":"Nog geen scores. Speel een spel en kom als eerste in het klassement!";
+    return;
+  }
+  leeg.hidden=true;
+  const top=[lijst[1],lijst[0],lijst[2]], cls=["t2","t1","t3"], med=["🥈","🥇","🥉"];
+  pod.innerHTML=top.map((p,i)=>p?`<div class="trede ${cls[i]}"><div class="m">${med[i]}</div><div class="n">${esc(p.naam)}</div><div class="s">${p.score}</div></div>`:"<div></div>").join("");
+  ol.innerHTML=lijst.slice(3,50).map((p,i)=>`<li class="${p.naam.toLowerCase()===ik?"ik":""}"><span class="plaats">${i+4}</span><span class="naam">${esc(p.naam)}</span>${actief==="totaal"?`<span class="spellen">${p.spellen} spel${p.spellen>1?"len":""}</span>`:""}<span class="score">${p.score}</span></li>`).join("");
+}
+async function laad(){
+  try{ rijen=await Spelplein.haalKlassement(); document.getElementById("tijd").textContent="Bijgewerkt om "+new Date().toLocaleTimeString("nl-BE",{hour:"2-digit",minute:"2-digit"})+"."; }
+  catch(e){ document.getElementById("tijd").textContent="Het klassement is nu niet bereikbaar."; }
+  teken();
+}
+laad(); setInterval(laad,30000);
+</script>
+</body>
+</html>
