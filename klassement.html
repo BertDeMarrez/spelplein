@@ -77,11 +77,11 @@ function teken(){
   const lijst=Spelplein.optellen(actief==="totaal"?rijen:rijen.filter(r=>r.vak===actief));
   const leeg=document.getElementById("leeg"), ol=document.getElementById("lijst"), pod=document.getElementById("podium");
   if(!lijst.length){
-    ol.innerHTML=""; pod.innerHTML=""; leeg.hidden=false;
+    ol.innerHTML=""; pod.innerHTML=""; leeg.hidden=false; document.querySelector(".kaart").hidden=false;
     leeg.textContent=actief==="Wiskunde"&&!rijen.some(r=>r.vak==="Wiskunde")?"Hier komen de wiskundespellen. Nog even geduld!":"Nog geen scores. Speel een spel en kom als eerste in het klassement!";
     return;
   }
-  leeg.hidden=true;
+  leeg.hidden=true; document.querySelector(".kaart").hidden=lijst.length<=3;
   const top=[lijst[1],lijst[0],lijst[2]], cls=["t2","t1","t3"], med=["🥈","🥇","🥉"];
   pod.innerHTML=top.map((p,i)=>p?`<div class="trede ${cls[i]}"><div class="m">${med[i]}</div><div class="n">${esc(p.naam)}</div><div class="s">${p.score}</div></div>`:"<div></div>").join("");
   ol.innerHTML=lijst.slice(3,50).map((p,i)=>`<li class="${p.naam.toLowerCase()===ik?"ik":""}"><span class="plaats">${i+4}</span><span class="naam">${esc(p.naam)}</span>${actief==="totaal"?`<span class="spellen">${p.spellen} spel${p.spellen>1?"len":""}</span>`:""}<span class="score">${p.score}</span></li>`).join("");
