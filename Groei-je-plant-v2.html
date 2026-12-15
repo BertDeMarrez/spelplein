@@ -960,6 +960,7 @@ function toonDiploma(){
  document.getElementById('badges').innerHTML=badges.map(m=>'<span class="ic" title="'+m.tekst+'">'+ic(m.ic)+'</span>').join('');
  document.getElementById('datum').textContent=new Date().toLocaleDateString('nl-BE');
  tipRij=[]; verbergTip(); toonScherm('s-eind');
+ if(window.Spelplein) setTimeout(()=>Spelplein.eindKaart({spel:'groei-je-plant',titel:'Groei je plant!',vak:'WO',score:score,naam:naam}),1200);
 }
 
 /* =================== pauze, geluid, confetti =================== */
@@ -998,5 +999,6 @@ function confetti(n){
   document.body.appendChild(c); setTimeout(()=>c.remove(),5000); }
 }
 </script>
+<script src="klassement.js"></script>
 </body>
 </html>
