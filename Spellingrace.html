@@ -912,6 +912,7 @@ function showEnd(){
     <div class="bottomRow"><button class="cta" id="btnAgain">Nog een race</button><button class="sec" id="btnMenu">Menu</button></div>`;
   $('#btnAgain').onclick=()=>startRace(); $('#btnMenu').onclick=()=>toMenu();
   $('#hud').classList.add('hidden'); $('#end').classList.remove('hidden');
+  if(window.Spelplein) setTimeout(()=>Spelplein.eindKaart({spel:'spellingrace',titel:'Spellingrace',vak:'Taal',score:Math.round(400*ok/Math.max(1,n))+([100,70,40,20][place-1]||0)}),900);
 }
 
 /* =====================================================================
@@ -926,5 +927,6 @@ function frame(now){
 buildMenu(); startAttract(); requestAnimationFrame(frame);
 window.__G=G;
 </script>
+<script src="klassement.js"></script>
 </body>
 </html>
