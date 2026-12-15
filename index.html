@@ -36,6 +36,9 @@ h1 .kleur{background:linear-gradient(90deg,var(--paars),var(--roze) 45%,#FF9F1C 
 .sub{font-size:19px;color:var(--ink-zacht);margin:0;max-width:640px}
 #groet{font-weight:800;color:var(--ink)}
 
+.trofee{font-weight:900;font-size:19px;color:#fff;text-decoration:none;background:linear-gradient(135deg,#FFB400,#FF7A1A);padding:14px 22px;border-radius:999px;box-shadow:0 5px 0 #D96400;transition:transform .15s}
+.trofee:hover{transform:translateY(-2px) rotate(-2deg)}
+
 /* ---------- filters ---------- */
 .balk{max-width:1180px;margin:22px auto 0;padding:0 24px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .chip{font:inherit;font-weight:800;font-size:16px;border:2px solid transparent;background:#fff;color:var(--ink);padding:10px 18px;border-radius:999px;cursor:pointer;box-shadow:0 3px 0 rgba(31,35,64,.12);transition:transform .15s,background .2s,color .2s}
@@ -129,6 +132,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--ink-zac
     <h1>Het <span class="kleur">Spelplein</span></h1>
     <p class="sub"><span id="groet">Hallo!</span> Kies een spel en leer al spelend bij over taal, wiskunde en wereldoriëntatie.</p>
   </div>
+  <a class="trofee" href="klassement.html">🏆 Klassement</a>
 </header>
 
 <nav class="balk" id="filters" aria-label="Filter op vak"></nav>
