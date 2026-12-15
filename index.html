@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spelplein 5e leerjaar</title>
+<style>
+:root{
+  --ink:#1F2340;--ink-zacht:#5B6080;--bg:#FFF8EE;--kaart:#ffffff;
+  --paars:#6C4CF1;--roze:#FF5C8A;--geel:#FFC93C;--mint:#2BC48A;--blauw:#3BA7FF;
+  --font: ui-rounded,"SF Pro Rounded","Nunito","Varela Round","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);min-height:100vh;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+
+/* ---------- achtergrond ---------- */
+.blobs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.45;animation:drijf 18s ease-in-out infinite}
+.b1{width:420px;height:420px;background:#FFD6E4;top:-120px;left:-100px}
+.b2{width:380px;height:380px;background:#CFF5E3;top:30%;right:-120px;animation-delay:-6s}
+.b3{width:460px;height:460px;background:#DCD3FF;bottom:-180px;left:25%;animation-delay:-11s}
+@keyframes drijf{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,30px) scale(1.08)}}
+.confetti{position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:
+  radial-gradient(circle,#FFC93C 2px,transparent 2.5px),radial-gradient(circle,#FF5C8A 2px,transparent 2.5px),radial-gradient(circle,#3BA7FF 2px,transparent 2.5px);
+  background-size:180px 180px,240px 240px,300px 300px;background-position:20px 40px,120px 10px,60px 150px;opacity:.5}
+
+/* ---------- kop ---------- */
+header{max-width:1180px;margin:0 auto;padding:36px 24px 8px;display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.logo{width:96px;height:96px;flex-shrink:0;filter:drop-shadow(0 10px 18px rgba(108,76,241,.3));animation:wiebel 4s ease-in-out infinite}
+@keyframes wiebel{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.titel{flex:1;min-width:260px}
+.klas{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;border-radius:999px}
+h1{font-size:clamp(38px,6vw,64px);line-height:1;margin:12px 0 8px;font-weight:900;letter-spacing:-.02em}
+h1 .kleur{background:linear-gradient(90deg,var(--paars),var(--roze) 45%,#FF9F1C 75%,var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:19px;color:var(--ink-zacht);margin:0;max-width:640px}
+#groet{font-weight:800;color:var(--ink)}
+
+/* ---------- filters ---------- */
+.balk{max-width:1180px;margin:22px auto 0;padding:0 24px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{font:inherit;font-weight:800;font-size:16px;border:2px solid transparent;background:#fff;color:var(--ink);padding:10px 18px;border-radius:999px;cursor:pointer;box-shadow:0 3px 0 rgba(31,35,64,.12);transition:transform .15s,background .2s,color .2s}
+.chip:hover{transform:translateY(-2px)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.chip .n{opacity:.6;font-weight:700;margin-left:4px}
+
+/* ---------- raster ---------- */
+main{max-width:1180px;margin:0 auto;padding:22px 24px 40px}
+.raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:26px}
+
+.spel{--a:#6C4CF1;--b:#A98BFF;--zacht:#F1EDFF;position:relative;display:flex;flex-direction:column;background:var(--kaart);border-radius:28px;overflow:hidden;text-decoration:none;color:inherit;
+  box-shadow:0 2px 0 rgba(31,35,64,.06),0 18px 40px -18px color-mix(in srgb,var(--a) 55%,transparent);
+  transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s;animation:in .6s cubic-bezier(.3,1.4,.5,1) both}
+.spel:hover,.spel:focus-visible{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 2px 0 rgba(31,35,64,.06),0 28px 50px -16px color-mix(in srgb,var(--a) 70%,transparent)}
+.spel:focus-visible{outline:4px solid var(--a);outline-offset:4px}
+@keyframes in{from{opacity:0;transform:translateY(30px) scale(.96)}}
+.spel.verborgen{display:none}
+
+.scene{position:relative;aspect-ratio:16/10;overflow:hidden}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+.info{padding:18px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:13px;font-weight:800;padding:5px 11px;border-radius:999px;background:var(--zacht);color:color-mix(in srgb,var(--a) 80%,#000)}
+.spel h2{margin:2px 0 0;font-size:28px;font-weight:900;letter-spacing:-.01em}
+.spel p{margin:0;color:var(--ink-zacht);font-size:16px;line-height:1.45}
+.onder{margin-top:auto;padding-top:8px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.speel{display:inline-flex;align-items:center;gap:10px;font-weight:900;font-size:19px;color:#fff;background:linear-gradient(135deg,var(--a),var(--b));padding:12px 22px;border-radius:16px;box-shadow:0 5px 0 color-mix(in srgb,var(--a) 70%,#000);transition:transform .15s}
+.spel:hover .speel{transform:scale(1.05)}
+.speel svg{width:20px;height:20px}
+.laatst{font-size:13px;font-weight:700;color:var(--ink-zacht)}
+.nieuw{position:absolute;top:14px;right:14px;z-index:2;background:var(--geel);color:var(--ink);font-weight:900;font-size:13px;padding:6px 12px;border-radius:999px;transform:rotate(6deg);box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.binnenkort{pointer-events:none}
+.binnenkort .scene{filter:grayscale(.6) opacity(.7)}
+.binnenkort .speel{background:#C9CCE0;box-shadow:0 5px 0 #A9ADC8}
+
+/* ---------- thema: plant ---------- */
+.zon{transform-origin:330px 52px;animation:draai 20s linear infinite}
+@keyframes draai{to{transform:rotate(360deg)}}
+.blad-l{transform-origin:200px 200px;animation:blad 3s ease-in-out infinite}
+.blad-r{transform-origin:200px 182px;animation:blad 3s ease-in-out infinite reverse}
+@keyframes blad{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.straal{stroke-dasharray:6 10;animation:licht 1.2s linear infinite}
+@keyframes licht{to{stroke-dashoffset:-32}}
+.bel{animation:bel 4s ease-in infinite;opacity:0}
+@keyframes bel{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-120px);opacity:0}}
+.druppel{animation:val 2.4s ease-in infinite}
+@keyframes val{0%{transform:translateY(-30px);opacity:0}20%{opacity:1}100%{transform:translateY(60px);opacity:0}}
+
+/* ---------- thema: bakkerij ---------- */
+.stoom{stroke-dasharray:4 6;animation:stoom 2.5s ease-in-out infinite}
+@keyframes stoom{0%{transform:translateY(8px);opacity:0}40%{opacity:.8}100%{transform:translateY(-22px);opacity:0}}
+.punt{transform-origin:200px 180px;transition:transform .4s cubic-bezier(.3,1.8,.5,1)}
+.spel:hover .punt{transform:translate(18px,-14px)}
+.strooi{animation:twinkel 2s ease-in-out infinite}
+@keyframes twinkel{50%{opacity:.3}}
+
+/* ---------- thema: race ---------- */
+.weg{stroke-dasharray:28 22;animation:weg .6s linear infinite}
+@keyframes weg{to{stroke-dashoffset:50}}
+.auto{animation:hobbel .35s ease-in-out infinite alternate}
+@keyframes hobbel{to{transform:translateY(-2px)}}
+.letters text{animation:vlieg 3.2s linear infinite}
+@keyframes vlieg{from{transform:translateX(420px)}to{transform:translateX(-120px)}}
+.snelheid{stroke-dasharray:20 30;animation:weg .4s linear infinite}
+.vlag{transform-origin:62px 70px;animation:wapper 1s ease-in-out infinite alternate}
+@keyframes wapper{to{transform:skewY(-6deg) scaleX(.94)}}
+
+/* ---------- voet ---------- */
+footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--ink-zacht);font-size:14px;display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.leeg{grid-column:1/-1;text-align:center;padding:40px;color:var(--ink-zacht);font-size:18px}
+
+@media (max-width:560px){header{padding-top:22px}.logo{width:72px;height:72px}.raster{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="blobs" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="confetti" aria-hidden="true"></div>
+
+<header>
+  <svg class="logo" viewBox="0 0 100 100" aria-hidden="true">
+    <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A6BFF"/><stop offset="1" stop-color="#FF5C8A"/></linearGradient></defs>
+    <rect x="8" y="22" width="84" height="56" rx="26" fill="url(#lg)"/>
+    <rect x="22" y="44" width="20" height="6" rx="3" fill="#fff"/><rect x="29" y="37" width="6" height="20" rx="3" fill="#fff"/>
+    <circle cx="66" cy="42" r="5" fill="#FFC93C"/><circle cx="76" cy="52" r="5" fill="#2BC48A"/><circle cx="66" cy="62" r="5" fill="#3BA7FF"/><circle cx="56" cy="52" r="5" fill="#fff"/>
+  </svg>
+  <div class="titel">
+    <span class="klas">★ 5e leerjaar</span>
+    <h1>Het <span class="kleur">Spelplein</span></h1>
+    <p class="sub"><span id="groet">Hallo!</span> Kies een spel en leer al spelend bij over taal, wiskunde en wereldoriëntatie.</p>
+  </div>
+</header>
+
+<nav class="balk" id="filters" aria-label="Filter op vak"></nav>
+
+<main>
+  <div class="raster" id="raster"></div>
+</main>
+
+<footer>
+  <span>Spelplein 5e leerjaar</span>
+  <span>Tip: druk op een kaart om het spel te starten.</span>
+</footer>
+
+<script>
+/* =====================================================================
+   SPELLENLIJST
+   Een nieuw spel toevoegen? Kopieer één blok hieronder en pas het aan.
+   - link:   pad naar het spel, relatief t.o.v. deze pagina
+   - vak:    "Wiskunde", "Taal", "WO" (of een nieuw vak: er komt vanzelf
+             een filterknop bij)
+   - thema:  "plant", "bakkerij", "race" (eigen tekening) of laat weg voor
+             een eenvoudige kaart met een emoji (zie "emoji")
+   - kleur:  twee kleuren voor de kaart [hoofdkleur, lichtere kleur]
+   - nieuw:  true toont een "Nieuw!"-sticker
+   - binnenkort: true toont de kaart grijs en niet klikbaar
+   ===================================================================== */
+const SPELLEN = [
+  {
+    titel: "Groei je plant!",
+    link: "fotosynthesespel/Groei-je-plant-v2.html",
+    vak: "WO",
+    onderwerp: "Fotosynthese",
+    uitleg: "Help Spruit groeien! Vang zonlicht, geef water en ontdek hoe een plant zelf suiker maakt.",
+    thema: "plant",
+    kleur: ["#21A366", "#7ED957"],
+    nieuw: true
+  },
+  {
+    titel: "Spellingrace",
+    link: "spellingrace/Spellingrace.html",
+    vak: "Taal",
+    onderwerp: "Werkwoordspelling",
+    uitleg: "d, t of dt? Kies razendsnel de juiste vorm en scheur als eerste over de finish.",
+    thema: "race",
+    kleur: ["#3B6CFF", "#38C6FF"],
+    nieuw: true
+  }
+  /* Voorbeeld van een extra spel zonder eigen tekening:
+  ,{
+    titel: "Tafelduikers", link: "tafelduikers/index.html", vak: "Wiskunde",
+    onderwerp: "Maaltafels", uitleg: "Duik naar de juiste uitkomst.",
+    emoji: "🐠", kleur: ["#0EA5A4", "#5EEAD4"]
+  }
+  */
+];
+
+/* ---------- tekeningen per thema ---------- */
+const TEKENING = {
+plant: `
+<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="lucht" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BDEBFF"/><stop offset="1" stop-color="#EAFBEF"/></linearGradient>
+    <linearGradient id="potg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9875A"/><stop offset="1" stop-color="#C4603A"/></linearGradient>
+  </defs>
+  <rect width="400" height="250" fill="url(#lucht)"/>
+  <g class="zon">
+    <circle cx="330" cy="52" r="26" fill="#FFD23F"/>
+    ${Array.from({length:10},(_,i)=>`<rect x="327" y="10" width="6" height="12" rx="3" fill="#FFD23F" transform="rotate(${i*36} 330 52)"/>`).join("")}
+  </g>
+  <path class="straal" d="M305 70 L225 150" stroke="#FFC93C" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path class="straal" d="M318 82 L250 160" stroke="#FFC93C" stroke-width="5" stroke-linecap="round" fill="none" style="animation-delay:-.4s"/>
+  <g fill="#fff" opacity=".9"><ellipse cx="80" cy="50" rx="34" ry="14"/><ellipse cx="104" cy="42" rx="22" ry="14"/><ellipse cx="60" cy="44" rx="18" ry="11"/></g>
+  <g class="druppel"><path d="M70 80 q6 10 0 14 q-6 -4 0 -14z" fill="#3BA7FF"/></g>
+  <g class="druppel" style="animation-delay:-.8s"><path d="M95 76 q6 10 0 14 q-6 -4 0 -14z" fill="#3BA7FF"/></g>
+  <g class="druppel" style="animation-delay:-1.6s"><path d="M118 82 q6 10 0 14 q-6 -4 0 -14z" fill="#3BA7FF"/></g>
+  <rect y="212" width="400" height="38" fill="#7BC96F"/><rect y="226" width="400" height="24" fill="#5DB35A"/>
+  <path d="M200 215 C200 190 200 175 200 135" stroke="#2E8B4E" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <g class="blad-l"><path d="M200 185 C170 190 145 170 140 150 C165 148 192 160 200 185z" fill="#3DBE6A"/><path d="M200 185 C175 178 158 166 145 153" stroke="#2E8B4E" stroke-width="2" fill="none"/></g>
+  <g class="blad-r"><path d="M200 165 C232 168 255 148 260 126 C232 126 206 140 200 165z" fill="#4FD17A"/><path d="M200 165 C225 156 242 142 255 130" stroke="#2E8B4E" stroke-width="2" fill="none"/></g>
+  <circle cx="200" cy="128" r="16" fill="#7ED957"/><circle cx="194" cy="125" r="2.6" fill="#1F2340"/><circle cx="206" cy="125" r="2.6" fill="#1F2340"/><path d="M194 133 q6 5 12 0" stroke="#1F2340" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M168 205 h64 l-8 40 h-48z" fill="url(#potg)"/><rect x="162" y="198" width="76" height="14" rx="5" fill="#E9875A"/>
+  <g font-family="system-ui" font-weight="800" font-size="13" fill="#2E8B4E">
+    <g class="bel"><circle cx="240" cy="190" r="13" fill="#fff" stroke="#9EDDB4"/><text x="240" y="195" text-anchor="middle">O₂</text></g>
+    <g class="bel" style="animation-delay:-2s"><circle cx="262" cy="200" r="11" fill="#fff" stroke="#9EDDB4"/><text x="262" y="204" text-anchor="middle" font-size="10">O₂</text></g>
+  </g>
+</svg>`,
+
+bakkerij: `
+<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <pattern id="tegels" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#FFF0E4"/><rect width="20" height="20" fill="#FFE4D1"/><rect x="20" y="20" width="20" height="20" fill="#FFE4D1"/></pattern>
+  </defs>
+  <rect width="400" height="250" fill="url(#tegels)"/>
+  <path d="M0 0 h400 v34 q-25 18 -50 0 q-25 18 -50 0 q-25 18 -50 0 q-25 18 -50 0 q-25 18 -50 0 q-25 18 -50 0 q-25 18 -50 0 q-25 18 -50 0z" fill="#F0617D"/>
+  <path d="M50 0 v34 q-25 18 -50 0 V0z M150 0 v34 q-25 18 -50 0 V0z M250 0 v34 q-25 18 -50 0 V0z M350 0 v34 q-25 18 -50 0 V0z" fill="#fff" opacity=".9"/>
+  <rect y="214" width="400" height="36" fill="#C98A5B"/><rect y="210" width="400" height="8" fill="#E0A877"/>
+  <ellipse cx="200" cy="212" rx="120" ry="14" fill="#fff" stroke="#EAD8C8" stroke-width="2"/>
+  <!-- taart in 8 stukken -->
+  <g>
+    <ellipse cx="200" cy="200" rx="90" ry="26" fill="#B8693F"/>
+    <path d="M110 180 v20 a90 26 0 0 0 180 0 v-20z" fill="#D98A52"/>
+    <path d="M110 186 a90 26 0 0 0 180 0" stroke="#FFE7C7" stroke-width="5" fill="none"/>
+    <ellipse cx="200" cy="180" rx="90" ry="26" fill="#FFE7C7"/>
+    <ellipse cx="200" cy="178" rx="80" ry="21" fill="#FF8FA8"/>
+    ${[0,45,90,135].map(a=>{const r=a*Math.PI/180;return `<line x1="${200-80*Math.cos(r)}" y1="${178-21*Math.sin(r)}" x2="${200+80*Math.cos(r)}" y2="${178+21*Math.sin(r)}" stroke="#E5607F" stroke-width="2"/>`}).join("")}
+    <g class="strooi" fill="#fff"><circle cx="170" cy="172" r="2.5"/><circle cx="232" cy="184" r="2.5"/><circle cx="214" cy="168" r="2.5"/><circle cx="180" cy="188" r="2.5"/></g>
+    <circle cx="200" cy="164" r="8" fill="#E63946"/><path d="M200 156 q4 -8 10 -8" stroke="#2E8B4E" stroke-width="2.5" fill="none"/>
+  </g>
+  <!-- losse punt (1/8) -->
+  <g class="punt">
+    <path d="M285 182 L350 170 A68 18 0 0 1 362 186 z" fill="#FF8FA8"/>
+    <path d="M285 182 L362 186 v14 L285 196z" fill="#D98A52"/>
+    <path d="M285 189 L362 193" stroke="#FFE7C7" stroke-width="3"/>
+  </g>
+  <g fill="#fff" font-family="system-ui" font-weight="900" text-anchor="middle">
+    <circle cx="335" cy="120" r="24" fill="#6C4CF1"/>
+    <text x="335" y="114" font-size="14">1</text><rect x="324" y="118" width="22" height="3" rx="1.5"/><text x="335" y="136" font-size="14">8</text>
+  </g>
+  <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9">
+    <path class="stoom" d="M170 140 q-8 -12 0 -24 q8 -12 0 -24"/>
+    <path class="stoom" d="M200 134 q-8 -12 0 -24 q8 -12 0 -24" style="animation-delay:-.8s"/>
+    <path class="stoom" d="M230 140 q-8 -12 0 -24 q8 -12 0 -24" style="animation-delay:-1.6s"/>
+  </g>
+  <g transform="translate(60 120) rotate(-12)">
+    <rect x="-6" y="-40" width="12" height="70" rx="6" fill="#E0A877"/><rect x="-4" y="-56" width="8" height="18" rx="4" fill="#C98A5B"/>
+    <ellipse cx="0" cy="38" rx="20" ry="10" fill="#FFE7C7"/>
+  </g>
+</svg>`,
+
+race: `
+<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="avond" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A2F7A"/><stop offset="1" stop-color="#5B5FD6"/></linearGradient>
+    <pattern id="ruit" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#fff"/><rect width="8" height="8" fill="#1F2340"/><rect x="8" y="8" width="8" height="8" fill="#1F2340"/></pattern>
+  </defs>
+  <rect width="400" height="250" fill="url(#avond)"/>
+  <g fill="#fff" opacity=".7"><circle cx="40" cy="30" r="1.5"/><circle cx="120" cy="20" r="1.2"/><circle cx="210" cy="40" r="1.5"/><circle cx="300" cy="18" r="1.2"/><circle cx="370" cy="44" r="1.5"/></g>
+  <path d="M0 120 L60 90 L120 112 L190 80 L260 108 L330 86 L400 110 V140 H0z" fill="#3A3F99"/>
+  <rect y="138" width="400" height="112" fill="#33364F"/>
+  <rect y="138" width="400" height="6" fill="#FFC93C"/><rect y="244" width="400" height="6" fill="#FFC93C"/>
+  <line class="weg" x1="0" y1="194" x2="420" y2="194" stroke="#fff" stroke-width="5"/>
+  <g class="letters" font-family="system-ui" font-weight="900" font-size="30">
+    <text x="0" y="128" fill="#FFC93C">dt</text>
+    <text x="0" y="118" fill="#FF5C8A" style="animation-delay:-1.1s">d</text>
+    <text x="0" y="126" fill="#38C6FF" style="animation-delay:-2.2s">t</text>
+  </g>
+  <g stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6">
+    <line class="snelheid" x1="40" y1="172" x2="120" y2="172"/><line class="snelheid" x1="20" y1="214" x2="110" y2="214" style="animation-delay:-.2s"/>
+  </g>
+  <g class="auto" transform="translate(0 0)">
+    <path d="M150 210 h120 q14 0 18 -14 l-6 -14 q-4 -8 -14 -10 l-30 -6 l-22 -18 h-40 q-8 0 -12 6 l-14 18 h-10 q-10 0 -10 10 v18 q0 10 10 10z" fill="#FF5C8A"/>
+    <path d="M196 152 h34 l18 16 h-56z" fill="#BDEBFF"/><path d="M172 168 l12 -16 h8 v16z" fill="#BDEBFF"/>
+    <rect x="232" y="176" width="10" height="4" rx="2" fill="#fff"/>
+    <circle cx="205" cy="186" r="12" fill="#fff"/><text x="205" y="191" text-anchor="middle" font-family="system-ui" font-weight="900" font-size="14" fill="#1F2340">5</text>
+    <circle cx="176" cy="212" r="15" fill="#1F2340"/><circle cx="176" cy="212" r="6" fill="#C9CCE0"/>
+    <circle cx="260" cy="212" r="15" fill="#1F2340"/><circle cx="260" cy="212" r="6" fill="#C9CCE0"/>
+    <path d="M286 184 l20 -4 v8z" fill="#FFF3B0" opacity=".9"/>
+  </g>
+  <g class="vlag"><rect x="58" y="40" width="4" height="100" fill="#C9CCE0"/><rect x="62" y="42" width="48" height="32" fill="url(#ruit)"/></g>
+  <rect x="356" y="138" width="16" height="112" fill="url(#ruit)"/>
+</svg>`
+};
+
+function emojiTekening(s){
+  return `<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="g-${s.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${s.kleur[1]}"/><stop offset="1" stop-color="${s.kleur[0]}"/></linearGradient></defs>
+    <rect width="400" height="250" fill="url(#g-${s.id})"/>
+    <circle cx="70" cy="60" r="40" fill="#fff" opacity=".18"/><circle cx="340" cy="200" r="70" fill="#fff" opacity=".15"/>
+    <text x="200" y="160" text-anchor="middle" font-size="110">${s.emoji||"🎮"}</text></svg>`;
+}
+
+/* ---------- opbouw van de pagina ---------- */
+const raster = document.getElementById("raster");
+const filters = document.getElementById("filters");
+const VAK_ICOON = {"Wiskunde":"🧮","Taal":"✏️","WO":"🌍"};
+const pijl = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg>`;
+const opslag = (()=>{try{return JSON.parse(localStorage.getItem("spelplein")||"{}")}catch(e){return{}}})();
+
+function dagenGeleden(t){
+  const d=Math.floor((Date.now()-t)/864e5);
+  return d<=0?"vandaag":d===1?"gisteren":`${d} dagen geleden`;
+}
+
+SPELLEN.forEach((s,i)=>{
+  s.id = "spel"+i;
+  const a = document.createElement("a");
+  a.className = "spel"+(s.binnenkort?" binnenkort":"");
+  a.href = s.binnenkort ? "#" : s.link;
+  a.dataset.vak = s.vak;
+  a.style.setProperty("--a", s.kleur[0]);
+  a.style.setProperty("--b", s.kleur[1]);
+  a.style.setProperty("--zacht", s.kleur[0]+"1F");
+  a.style.animationDelay = (i*90)+"ms";
+  const gespeeld = opslag[s.link];
+  a.innerHTML = `
+    ${s.binnenkort?'<span class="nieuw">Binnenkort</span>':s.nieuw&&!gespeeld?'<span class="nieuw">Nieuw!</span>':""}
+    <div class="scene">${TEKENING[s.thema] || emojiTekening(s)}</div>
+    <div class="info">
+      <div class="tags"><span class="tag">${VAK_ICOON[s.vak]||"📚"} ${s.vak}</span><span class="tag">${s.onderwerp}</span></div>
+      <h2>${s.titel}</h2>
+      <p>${s.uitleg}</p>
+      <div class="onder">
+        <span class="speel">${pijl} ${s.binnenkort?"Even geduld":"Speel"}</span>
+        <span class="laatst">${gespeeld?"Gespeeld: "+dagenGeleden(gespeeld):""}</span>
+      </div>
+    </div>`;
+  a.addEventListener("click",()=>{
+    if(s.binnenkort) return;
+    opslag[s.link]=Date.now();
+    try{localStorage.setItem("spelplein",JSON.stringify(opslag))}catch(e){}
+  });
+  raster.appendChild(a);
+});
+
+/* filterknoppen: komen automatisch uit de vakken in de lijst */
+const vakken = ["Alle", ...new Set(SPELLEN.map(s=>s.vak))];
+vakken.forEach(v=>{
+  const b=document.createElement("button");
+  b.className="chip";
+  const n = v==="Alle"?SPELLEN.length:SPELLEN.filter(s=>s.vak===v).length;
+  b.innerHTML=`${v==="Alle"?"✨":(VAK_ICOON[v]||"📚")} ${v}<span class="n">${n}</span>`;
+  b.setAttribute("aria-pressed", v==="Alle");
+  b.onclick=()=>{
+    filters.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed","false"));
+    b.setAttribute("aria-pressed","true");
+    raster.querySelectorAll(".spel").forEach(k=>k.classList.toggle("verborgen", v!=="Alle" && k.dataset.vak!==v));
+  };
+  filters.appendChild(b);
+});
+
+/* begroeting volgens het moment van de dag */
+const u=new Date().getHours();
+document.getElementById("groet").textContent =
+  u<12?"Goeiemorgen!":u<18?"Goeiemiddag!":"Goeieavond!";
+</script>
+</body>
+</html>
